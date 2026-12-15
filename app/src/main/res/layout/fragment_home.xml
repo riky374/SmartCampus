@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F8F6">
+    android:background="@color/background">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,95 +13,85 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="SmartCampus"
-            android:textColor="#176B45"
+            android:text="@string/app_name"
+            android:textColor="@color/primary"
             android:textSize="25sp"
-            android:textStyle="bold"/>
+            android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/home_greeting"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="25dp"
-            android:text="Halo, Mahasiswa!"
-            android:textColor="#222222"
+            android:textColor="@color/text_primary"
             android:textSize="22sp"
-            android:textStyle="bold"/>
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Selamat datang di SmartCampus"
-            android:textColor="#777777"
-            android:textSize="14sp"/>
+            android:text="@string/home_welcome"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="130dp"
             android:layout_marginTop="25dp"
-            android:background="#D9EFE2"
+            android:background="@color/primary_light"
             android:gravity="center_vertical"
             android:padding="20dp"
-            android:text="Jelajahi Kampus Lebih Mudah dengan SmartCampus"
-            android:textColor="#176B45"
+            android:text="@string/home_banner"
+            android:textColor="@color/primary"
             android:textSize="20sp"
-            android:textStyle="bold"/>
+            android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="25dp"
-            android:text="Layanan Kampus"
-            android:textColor="#222222"
+            android:text="@string/home_services"
+            android:textColor="@color/text_primary"
             android:textSize="19sp"
-            android:textStyle="bold"/>
+            android:textStyle="bold" />
 
         <GridLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:columnCount="2"
-            android:layout_marginTop="12dp">
+            android:layout_marginTop="12dp"
+            android:columnCount="2">
 
-            <Button
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button_map"
                 android:layout_width="0dp"
                 android:layout_height="85dp"
                 android:layout_columnWeight="1"
                 android:layout_margin="5dp"
-                android:text="Peta Kampus"/>
+                android:text="@string/menu_map" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button_scan"
                 android:layout_width="0dp"
                 android:layout_height="85dp"
                 android:layout_columnWeight="1"
                 android:layout_margin="5dp"
-                android:text="Scan Fasilitas"/>
+                android:text="@string/menu_scan" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button_info"
                 android:layout_width="0dp"
                 android:layout_height="85dp"
                 android:layout_columnWeight="1"
                 android:layout_margin="5dp"
-                android:text="Laporan"/>
+                android:text="@string/menu_info" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button_profile"
                 android:layout_width="0dp"
                 android:layout_height="85dp"
                 android:layout_columnWeight="1"
                 android:layout_margin="5dp"
-                android:text="Informasi"/>
-
-            <Button
-                android:layout_width="0dp"
-                android:layout_height="85dp"
-                android:layout_columnWeight="1"
-                android:layout_margin="5dp"
-                android:text="Kuis Kampus"/>
-
-            <Button
-                android:layout_width="0dp"
-                android:layout_height="85dp"
-                android:layout_columnWeight="1"
-                android:layout_margin="5dp"
-                android:text="Profil"/>
+                android:text="@string/menu_profile" />
 
         </GridLayout>
 
@@ -110,20 +99,59 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="25dp"
-            android:text="Pengumuman Terbaru"
-            android:textColor="#222222"
+            android:text="@string/home_announcements"
+            android:textColor="@color/text_primary"
             android:textSize="19sp"
-            android:textStyle="bold"/>
+            android:textStyle="bold" />
 
-        <TextView
+        <LinearLayout
+            android:id="@+id/home_latest_card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:background="#FFFFFF"
+            android:background="@color/surface"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:id="@+id/home_latest_category"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/home_latest_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/home_latest_body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:maxLines="3"
+                android:textColor="@color/text_muted"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/home_latest_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@color/surface"
             android:padding="18dp"
-            android:text="Informasi kegiatan dan pengumuman kampus akan ditampilkan di sini."
-            android:textColor="#555555"
-            android:textSize="14sp"/>
+            android:text="@string/empty_announcements"
+            android:textColor="@color/text_muted"
+            android:textSize="14sp"
+            android:visibility="gone" />
 
     </LinearLayout>
 </ScrollView>

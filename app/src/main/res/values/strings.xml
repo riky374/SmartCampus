@@ -1,3 +1,59 @@
 <resources>
     <string name="app_name">SmartCampus</string>
+
+    <string name="nav_home">Beranda</string>
+    <string name="nav_map">Peta</string>
+    <string name="nav_scan">Scan</string>
+    <string name="nav_info">Info</string>
+    <string name="nav_profile">Profil</string>
+
+    <string name="login_title">Masuk</string>
+    <string name="login_subtitle">Masuk untuk mengakses layanan SmartCampus</string>
+    <string name="login_email">Email</string>
+    <string name="login_password">Password</string>
+    <string name="login_action">Masuk</string>
+    <string name="login_to_register">Belum punya akun? Daftar</string>
+
+    <string name="register_title">Daftar Akun</string>
+    <string name="register_subtitle">Lengkapi data mahasiswa untuk membuat akun</string>
+    <string name="register_name">Nama lengkap</string>
+    <string name="register_nim">NIM</string>
+    <string name="register_email">Email</string>
+    <string name="register_password">Password (min. 6 karakter)</string>
+    <string name="register_major">Program studi</string>
+    <string name="register_faculty">Fakultas</string>
+    <string name="register_phone">Nomor telepon</string>
+    <string name="register_action">Daftar</string>
+    <string name="register_to_login">Sudah punya akun? Masuk</string>
+
+    <string name="home_greeting">Halo, %1$s!</string>
+    <string name="home_welcome">Selamat datang di SmartCampus</string>
+    <string name="home_services">Layanan Kampus</string>
+    <string name="home_announcements">Pengumuman Terbaru</string>
+    <string name="home_banner">Jelajahi Kampus Lebih Mudah dengan SmartCampus</string>
+    <string name="menu_map">Peta Kampus</string>
+    <string name="menu_scan">Scan Fasilitas</string>
+    <string name="menu_info">Informasi</string>
+    <string name="menu_profile">Profil</string>
+
+    <string name="map_title">Peta Kampus</string>
+    <string name="scan_title">Scan Fasilitas</string>
+    <string name="scan_instruction">Arahkan kamera ke kode QR pada fasilitas kampus.</string>
+    <string name="scan_action">Mulai Scan</string>
+    <string name="info_title">Informasi Kampus</string>
+    <string name="profile_title">Profil Mahasiswa</string>
+    <string name="profile_save">Simpan Perubahan</string>
+    <string name="profile_logout">Keluar</string>
+
+    <string name="loading">Memuat…</string>
+    <string name="retry">Coba lagi</string>
+    <string name="empty_announcements">Belum ada pengumuman.</string>
+    <string name="empty_map">Belum ada data gedung.</string>
+    <string name="error_generic">Terjadi kesalahan. Coba lagi.</string>
+    <string name="error_network">Tidak dapat terhubung ke server. Periksa koneksi Anda.</string>
+    <string name="facility_not_found">Fasilitas tidak ditemukan.</string>
+    <string name="scan_failed">Gagal membaca kode QR.</string>
+    <string name="profile_saved">Profil berhasil diperbarui.</string>
+    <string name="logout_confirm_title">Keluar</string>
+    <string name="logout_confirm_message">Yakin ingin keluar dari akun?</string>
 </resources>
