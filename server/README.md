@@ -34,8 +34,13 @@ Server berjalan di `http://localhost:3000`.
 | GET | `/api/facilities/:qrCode` | - | Detail fasilitas dari kode QR |
 | GET | `/api/profile` | Bearer | Profil mahasiswa |
 | PUT | `/api/profile` | Bearer | Ubah profil mahasiswa |
+| POST | `/api/reports` | Bearer | Kirim laporan darurat (multipart, foto opsional) |
+| GET | `/api/reports` | Bearer | Daftar laporan darurat terbaru |
 
 ## Catatan
 
 - Gunakan `http://10.0.2.2:3000/` sebagai base URL dari emulator Android.
+- Untuk HP fisik via USB, gunakan `http://127.0.0.1:3000/` dan jalankan `adb reverse tcp:3000 tcp:3000`.
+- Foto laporan darurat: JPG/PNG maksimal 5 MB, disimpan di `public/uploads/reports/` (diabaikan git).
+- Kode QR uji: `UST-FAC-TEST-001` sampai `UST-FAC-TEST-005`. Jalankan `npm run seed` lalu `npm run qr`, lalu buka `/qr/` untuk cetak.
 - `JWT_SECRET` wajib diisi di `.env` dan tidak boleh di-commit.
