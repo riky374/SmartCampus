@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QR Fasilitas UST</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; color: #222; }
+    h1 { color: #0C545A; margin-bottom: 4px; }
+    p { color: #555; }
+    button { padding: 10px 16px; background: #0C545A; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ddd; padding: 12px; text-align: left; vertical-align: top; }
+    th { background: #D7ECEE; color: #083B3F; }
+    img { width: 128px; height: 128px; }
+    code { font-size: 13px; }
+    @media print { button { display: none; } body { margin: 0; } }
+  </style>
+</head>
+<body>
+  <h1>QR Fasilitas UST</h1>
+  <p>Cetak label ini lalu tempel pada fasilitas terkait.</p>
+  <button onclick="window.print()">Cetak</button>
+  <table>
+    <thead>
+      <tr><th>QR</th><th>Fasilitas</th><th>Gedung</th><th>Kode</th><th>Lantai</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+          <td><img src="UST-FAC-TEST-001.png" alt="UST-FAC-TEST-001" /></td>
+          <td><strong>Layanan Kampus 1</strong><br /><small>Data Uji</small></td>
+          <td>Kampus 1 Timoho (K1)</td>
+          <td><code>UST-FAC-TEST-001</code></td>
+          <td>Lantai 1</td>
+        </tr>
+        <tr>
+          <td><img src="UST-FAC-TEST-002.png" alt="UST-FAC-TEST-002" /></td>
+          <td><strong>Layanan Kampus 3</strong><br /><small>Data Uji</small></td>
+          <td>Kampus 3 (K3)</td>
+          <td><code>UST-FAC-TEST-002</code></td>
+          <td>Lantai 1</td>
+        </tr>
+        <tr>
+          <td><img src="UST-FAC-TEST-003.png" alt="UST-FAC-TEST-003" /></td>
+          <td><strong>Ruang Kelas FEB</strong><br /><small>Data Uji</small></td>
+          <td>Fakultas Ekonomi dan Bisnis (FEB)</td>
+          <td><code>UST-FAC-TEST-003</code></td>
+          <td>Lantai 1</td>
+        </tr>
+        <tr>
+          <td><img src="UST-FAC-TEST-004.png" alt="UST-FAC-TEST-004" /></td>
+          <td><strong>Area Praktik Pertanian</strong><br /><small>Data Uji</small></td>
+          <td>Fakultas Pertanian (FAPERTA)</td>
+          <td><code>UST-FAC-TEST-004</code></td>
+          <td>Lapangan</td>
+        </tr>
+        <tr>
+          <td><img src="UST-FAC-TEST-005.png" alt="UST-FAC-TEST-005" /></td>
+          <td><strong>Lab Teknik</strong><br /><small>Data Uji</small></td>
+          <td>Fakultas Teknik (FT)</td>
+          <td><code>UST-FAC-TEST-005</code></td>
+          <td>Lantai 1</td>
+        </tr>
+    </tbody>
+  </table>
+</body>
+</html>

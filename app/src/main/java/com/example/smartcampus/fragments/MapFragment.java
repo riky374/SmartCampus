@@ -11,6 +11,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
 
 import com.example.smartcampus.R;
@@ -35,7 +36,7 @@ import retrofit2.Response;
 
 public class MapFragment extends Fragment {
 
-    private static final GeoPoint DEFAULT_CENTER = new GeoPoint(-6.9733, 107.6303);
+    private static final GeoPoint DEFAULT_CENTER = new GeoPoint(-7.8015464, 110.3924073);
     private static final double DEFAULT_ZOOM = 16.5;
 
     private static final ITileSource ESRI_IMAGERY = new OnlineTileSourceBase(
@@ -126,6 +127,8 @@ public class MapFragment extends Fragment {
             Marker marker = new Marker(mapView);
             marker.setPosition(new GeoPoint(building.latitude, building.longitude));
             marker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
+            marker.setIcon(ResourcesCompat.getDrawable(
+                    getResources(), R.drawable.ic_map_marker, null));
             marker.setTitle(building.name);
             marker.setSnippet(building.description);
             marker.setOnMarkerClickListener((m, map) -> {

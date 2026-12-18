@@ -10,6 +10,7 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
@@ -115,6 +116,16 @@ public class ScanFragment extends Fragment {
     }
 
     private void bindFacility(Facility facility) {
+        String floor = facility.floor == null ? "" : facility.floor;
+        String status = facility.status == null ? "" : facility.status;
+        boolean isTest = "Data Uji".equalsIgnoreCase(status);
+
+        resultCard.setBackgroundResource(isTest
+                ? R.drawable.bg_scan_warning
+                : R.drawable.bg_scan_valid);
+        resultBuilding.setTextColor(ContextCompat.getColor(requireContext(),
+                isTest ? R.color.accent_red : R.color.secondary_dark));
+
         resultName.setText(facility.name);
         if (facility.building != null) {
             resultBuilding.setText(facility.building.name + " (" + facility.building.code + ")");
@@ -122,8 +133,6 @@ public class ScanFragment extends Fragment {
             resultBuilding.setText("");
         }
 
-        String floor = facility.floor == null ? "" : facility.floor;
-        String status = facility.status == null ? "" : facility.status;
         resultMeta.setText(floor.isEmpty() ? status : floor + " • " + status);
         resultDescription.setText(facility.description);
 

@@ -40,3 +40,19 @@ CREATE TABLE IF NOT EXISTS facilities (
     status TEXT NOT NULL DEFAULT 'Tersedia',
     FOREIGN KEY (building_id) REFERENCES buildings (id) ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS reports (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    category TEXT NOT NULL,
+    severity TEXT NOT NULL DEFAULT 'Sedang',
+    note TEXT,
+    latitude REAL,
+    longitude REAL,
+    building_id INTEGER,
+    photo_url TEXT,
+    status TEXT NOT NULL DEFAULT 'Baru',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+    FOREIGN KEY (building_id) REFERENCES buildings (id) ON DELETE SET NULL
+);

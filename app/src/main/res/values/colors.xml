@@ -3,9 +3,19 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <color name="primary">#176B45</color>
-    <color name="primary_dark">#0F4C30</color>
-    <color name="primary_light">#D9EFE2</color>
+    <color name="primary">#0A4B4E</color>
+    <color name="primary_dark">#07373A</color>
+    <color name="primary_light">#D5EAE8</color>
+
+    <color name="secondary">#00A859</color>
+    <color name="secondary_dark">#007C42</color>
+    <color name="secondary_light">#E4F6EC</color>
+
+    <color name="accent_red">#ED3237</color>
+    <color name="accent_red_light">#FDECEC</color>
+    <color name="accent_yellow">#FFFF00</color>
+    <color name="accent_yellow_dark">#8A8A00</color>
+
     <color name="background">#F5F8F6</color>
     <color name="surface">#FFFFFF</color>
     <color name="text_primary">#222222</color>

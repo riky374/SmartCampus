@@ -17,6 +17,8 @@ import com.example.smartcampus.data.ApiService;
 import com.example.smartcampus.data.TokenStore;
 import com.example.smartcampus.data.model.Announcement;
 import com.example.smartcampus.data.model.AnnouncementListResponse;
+import com.example.smartcampus.ui.CategoryStyle;
+import com.example.smartcampus.ui.report.ReportActivity;
 
 import java.util.List;
 
@@ -50,11 +52,8 @@ public class HomeFragment extends Fragment {
         greeting.setText(getString(R.string.home_greeting,
                 name.isEmpty() ? "Mahasiswa" : name));
 
-        view.findViewById(R.id.button_map).setOnClickListener(v -> openTab(R.id.nav_map));
-        view.findViewById(R.id.button_scan).setOnClickListener(v -> openTab(R.id.nav_scan));
-        view.findViewById(R.id.button_info).setOnClickListener(v -> openTab(R.id.nav_info));
-        view.findViewById(R.id.button_profile).setOnClickListener(v -> openTab(R.id.nav_profile));
-
+        view.findViewById(R.id.button_report).setOnClickListener(v ->
+                startActivity(new android.content.Intent(requireContext(), ReportActivity.class)));
         view.findViewById(R.id.home_latest_card).setOnClickListener(v -> openTab(R.id.nav_info));
 
         loadLatestAnnouncement(view);
@@ -91,6 +90,7 @@ public class HomeFragment extends Fragment {
 
                 Announcement latest = items.get(0);
                 category.setText(latest.category);
+                CategoryStyle.apply(category, latest.category);
                 title.setText(latest.title);
                 body.setText(latest.body);
                 card.setVisibility(View.VISIBLE);

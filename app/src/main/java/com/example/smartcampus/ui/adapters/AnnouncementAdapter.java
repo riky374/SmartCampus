@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.smartcampus.R;
 import com.example.smartcampus.data.model.Announcement;
+import com.example.smartcampus.ui.CategoryStyle;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -51,6 +52,7 @@ public class AnnouncementAdapter extends RecyclerView.Adapter<AnnouncementAdapte
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Announcement item = items.get(position);
         holder.category.setText(item.category);
+        CategoryStyle.apply(holder.category, item.category);
         holder.title.setText(item.title);
         holder.preview.setText(item.body);
         holder.date.setText(formatDate(item.publishedAt));

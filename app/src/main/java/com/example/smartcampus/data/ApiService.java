@@ -10,10 +10,14 @@ import com.example.smartcampus.data.model.ProfileResponse;
 import com.example.smartcampus.data.model.RegisterRequest;
 import com.example.smartcampus.data.model.UpdateProfileRequest;
 
+import okhttp3.MultipartBody;
+import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.GET;
+import retrofit2.http.Multipart;
 import retrofit2.http.POST;
+import retrofit2.http.Part;
 import retrofit2.http.PUT;
 import retrofit2.http.Path;
 
@@ -45,4 +49,16 @@ public interface ApiService {
 
     @PUT("api/profile")
     Call<ProfileResponse> updateProfile(@Body UpdateProfileRequest body);
+
+    @Multipart
+    @POST("api/reports")
+    Call<com.example.smartcampus.data.model.MessageResponse> createReport(
+            @Part("category") RequestBody category,
+            @Part("severity") RequestBody severity,
+            @Part("note") RequestBody note,
+            @Part("buildingId") RequestBody buildingId,
+            @Part("latitude") RequestBody latitude,
+            @Part("longitude") RequestBody longitude,
+            @Part MultipartBody.Part photo
+    );
 }
