@@ -8,11 +8,13 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.example.smartcampus.MainActivity;
 import com.example.smartcampus.R;
 import com.example.smartcampus.data.ApiClient;
+import com.example.smartcampus.data.ApiError;
 import com.example.smartcampus.data.ApiService;
 import com.example.smartcampus.data.TokenStore;
 import com.example.smartcampus.data.model.Announcement;
@@ -55,6 +57,7 @@ public class HomeFragment extends Fragment {
         view.findViewById(R.id.button_report).setOnClickListener(v ->
                 startActivity(new android.content.Intent(requireContext(), ReportActivity.class)));
         view.findViewById(R.id.home_latest_card).setOnClickListener(v -> openTab(R.id.nav_info));
+        view.findViewById(R.id.home_latest_empty).setOnClickListener(v -> loadLatestAnnouncement(view));
 
         loadLatestAnnouncement(view);
     }
@@ -80,11 +83,14 @@ public class HomeFragment extends Fragment {
                     return;
                 }
 
-                List<Announcement> items = response.body() == null ? null : response.body().items;
+                if (!response.isSuccessful()) {
+                    showEmptyState(card, empty, ApiError.message(requireContext(), response), true);
+                    return;
+                }
 
-                if (!response.isSuccessful() || items == null || items.isEmpty()) {
-                    card.setVisibility(View.GONE);
-                    empty.setVisibility(View.VISIBLE);
+                List<Announcement> items = response.body() == null ? null : response.body().items;
+                if (items == null || items.isEmpty()) {
+                    showEmptyState(card, empty, getString(R.string.empty_announcements), false);
                     return;
                 }
 
@@ -103,9 +109,16 @@ public class HomeFragment extends Fragment {
                 if (!isAdded()) {
                     return;
                 }
-                card.setVisibility(View.GONE);
-                empty.setVisibility(View.VISIBLE);
+                showEmptyState(card, empty, ApiError.message(requireContext(), t), true);
             }
         });
+    }
+
+    private void showEmptyState(View card, TextView empty, String message, boolean isError) {
+        card.setVisibility(View.GONE);
+        empty.setVisibility(View.VISIBLE);
+        empty.setText(message);
+        empty.setTextColor(ContextCompat.getColor(
+                requireContext(), isError ? R.color.accent_red : R.color.text_muted));
     }
 }

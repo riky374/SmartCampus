@@ -26,7 +26,9 @@ const upload = multer({
         if (['image/jpeg', 'image/png'].includes(file.mimetype)) {
             return cb(null, true);
         }
-        cb(new Error('Format foto harus JPG atau PNG'));
+        const error = new Error('Format foto harus JPG atau PNG');
+        error.statusCode = 400;
+        return cb(error);
     }
 });
 
@@ -112,6 +114,9 @@ router.post('/', upload.single('photo'), (req, res, next) => {
 router.use((err, req, res, next) => {
     if (err instanceof multer.MulterError) {
         return res.status(400).json({ message: 'Foto terlalu besar. Maksimal 5 MB.' });
+    }
+    if (err.statusCode === 400) {
+        return res.status(400).json({ message: err.message });
     }
     return next(err);
 });

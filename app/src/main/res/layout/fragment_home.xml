@@ -224,6 +224,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:background="@color/surface"
+            android:clickable="true"
+            android:focusable="true"
             android:padding="18dp"
             android:text="@string/empty_announcements"
             android:textColor="@color/text_muted"

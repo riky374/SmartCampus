@@ -10,6 +10,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -17,6 +18,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.example.smartcampus.R;
 import com.example.smartcampus.data.ApiClient;
+import com.example.smartcampus.data.ApiError;
 import com.example.smartcampus.data.ApiService;
 import com.example.smartcampus.data.model.Announcement;
 import com.example.smartcampus.data.model.AnnouncementListResponse;
@@ -85,14 +87,20 @@ public class InfoFragment extends Fragment {
 
                 List<Announcement> items = response.body() == null ? null : response.body().items;
 
-                if (!response.isSuccessful() || items == null || items.isEmpty()) {
-                    emptyView.setVisibility(View.VISIBLE);
+                if (!response.isSuccessful()) {
                     adapter.submit(null);
+                    showEmpty(ApiError.message(requireContext(), response), true);
+                    return;
+                }
+
+                if (items == null || items.isEmpty()) {
+                    adapter.submit(null);
+                    showEmpty(getString(R.string.empty_announcements), false);
                     return;
                 }
 
                 adapter.submit(items);
-                emptyView.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
+                emptyView.setVisibility(View.GONE);
             }
 
             @Override
@@ -104,9 +112,17 @@ public class InfoFragment extends Fragment {
 
                 progressBar.setVisibility(View.GONE);
                 refreshLayout.setRefreshing(false);
-                emptyView.setVisibility(View.VISIBLE);
+                adapter.submit(null);
+                showEmpty(ApiError.message(requireContext(), t), true);
             }
         });
+    }
+
+    private void showEmpty(String message, boolean isError) {
+        emptyView.setVisibility(View.VISIBLE);
+        emptyView.setText(message);
+        emptyView.setTextColor(ContextCompat.getColor(
+                requireContext(), isError ? R.color.accent_red : R.color.text_muted));
     }
 
     private void showDetail(Announcement announcement) {
